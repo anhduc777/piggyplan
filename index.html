@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PiggyPlan is a savings goal planner. Set a goal, track income and expenses, and see a monthly savings plan — with an assistant that reads and updates the plan.">
+    <title>PiggyPlan · Savings Goal Planner</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">Piggy<span>Plan</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#goal">Goal</a>
+        <a href="#entries">Income &amp; expenses</a>
+        <a href="#plan">Plan</a>
+        <a href="#assistant">Ask Piggy</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">A simple planner for one goal at a time</p>
+        <h1 id="welcome">Save up for the thing you actually want.</h1>
+        <p id="about">PiggyPlan keeps one savings goal and the money that moves in a month.
+          Add your income and expenses, and the page works out what is left to save and how
+          long the goal will take. Everything stays in this browser until you clear it.</p>
+        <p id="demo-note" class="note">Demo data is kept only in this page's storage on your device.
+          No bank account is connected and nothing here moves real money.</p>
+      </section>
+
+      <section id="goal" aria-labelledby="goal-heading">
+        <h2 id="goal-heading">Your savings goal</h2>
+        <form id="goal-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="goal-name">Goal name</label>
+              <input id="goal-name" maxlength="60" placeholder="New laptop" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="goal-amount">Target amount (whole currency units)</label>
+              <input id="goal-amount" type="number" min="1" max="100000000" step="1" required>
+            </div>
+            <div class="field">
+              <label for="goal-deadline">Deadline</label>
+              <input id="goal-deadline" type="date" required>
+            </div>
+            <div class="field">
+              <label for="goal-income">Monthly income</label>
+              <input id="goal-income" type="number" min="0" max="100000000" step="1" required>
+            </div>
+          </div>
+          <button type="submit">Save goal</button>
+        </form>
+        <div id="goal-summary" class="summary" aria-live="polite"></div>
+      </section>
+
+      <section id="entries" aria-labelledby="entries-heading">
+        <h2 id="entries-heading">Monthly income and expenses</h2>
+        <p id="entries-note">Entries describe one typical month. Income adds to what you can save;
+          expenses take from it. The plan updates as soon as you add or remove an entry.</p>
+        <form id="entry-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="entry-label">Label</label>
+              <input id="entry-label" maxlength="60" placeholder="Rent" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="entry-kind">Type</label>
+              <select id="entry-kind">
+                <option value="expense" selected>Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="entry-amount">Amount (whole currency units, positive)</label>
+              <input id="entry-amount" type="number" min="1" max="100000000" step="1" required>
+            </div>
+          </div>
+          <button type="submit">Add entry</button>
+        </form>
+        <div class="entry-columns">
+          <div>
+            <h3>Expenses</h3>
+            <ul id="expense-list" class="entry-list"></ul>
+          </div>
+          <div>
+            <h3>Extra income</h3>
+            <ul id="income-list" class="entry-list"></ul>
+          </div>
+        </div>
+        <div id="entry-status" class="visually-hidden" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="plan" aria-labelledby="plan-heading">
+        <h2 id="plan-heading">Your monthly savings plan</h2>
+        <div id="plan-output" class="plan-output">
+          <p class="note">Set a goal to see the plan.</p>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-row">
+            <span id="progress-label">Saved so far</span>
+            <span id="progress-figures"></span>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+            aria-valuenow="0" aria-labelledby="progress-label" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Piggy</h2>
+        <p>Piggy, this page's assistant, can read your goal and entries, work out a savings plan,
+          add or remove an entry, and update the goal when you ask.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+    </main>
+    <footer>
+      <p id="contact">PiggyPlan is a demo planner. It has no real payments, no bank sync and no advice
+        from a financial professional. Your numbers stay in this browser until you clear them.</p>
+      <p id="privacy-note">Nothing is sent anywhere except your chat messages and the page data the
+        assistant reads, which go to the LLM provider you pick.</p>
+    </footer>
+  </body>
+</html>

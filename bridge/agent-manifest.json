@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "piggyplan"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

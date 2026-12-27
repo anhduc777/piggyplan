@@ -1,0 +1,81 @@
+{
+  "brand": "PiggyPlan Assistant",
+  "networks": [
+    {
+      "name": "piggyplan",
+      "front_man": "piggyplan_assistant",
+      "hocon": "./piggyplan.network.json",
+      "description": "Ask about your savings goal and monthly entries, get a plan, and add, remove or change things on the page.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "How much do I need to save each month to hit my goal?",
+        "Add an expense called Groceries for 320 per month.",
+        "Remove my lowest expense entry and tell me what changed.",
+        "Change my goal to 5000 by a date one year from today, and keep my income at 2400.",
+        "Am I on track to reach my goal by the deadline?",
+        "Can you move money from my bank account into my savings?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "piggyplan",
+    "front_man": "piggyplan_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d6f5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "piggyplan",
+        "front_man": "piggyplan_assistant",
+        "aliases": [
+          "piggyplan",
+          "piggyplan_assistant"
+        ],
+        "url": "piggyplan"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_budget_state",
+      "compute_plan",
+      "add_entry",
+      "remove_entry",
+      "set_goal"
+    ]
+  }
+}

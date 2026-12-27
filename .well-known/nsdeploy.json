@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "piggyplan",
+      "front_man": "piggyplan_assistant",
+      "aliases": [
+        "piggyplan",
+        "piggyplan_assistant"
+      ],
+      "url": "piggyplan"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
